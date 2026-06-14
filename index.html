@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login | Customer CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth-body">
+    <main class="auth-shell">
+      <section class="auth-hero simple-auth" aria-label="Product summary">
+        <div class="brand-lockup">
+          <div class="brand-mark">CRM</div>
+          <div>
+            <p class="eyebrow">Customer CRM</p>
+            <h1>Marketing Dashboard</h1>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Welcome</p>
+          <h2>Login to manage customers, campaigns, and reports.</h2>
+          <p class="auth-copy">Use this dashboard to add customer data, create audiences, send campaigns, and view results.</p>
+        </div>
+      </section>
+
+      <section class="auth-card">
+        <p class="eyebrow">Welcome back</p>
+        <h2>Login to workspace</h2>
+        <form id="loginForm" class="auth-form">
+          <label>
+            Email
+            <input type="email" id="loginEmail" value="marketer@customercrm.demo" required />
+          </label>
+          <label>
+            Password
+            <span class="password-field">
+              <input type="password" id="loginPassword" value="retail123" required />
+              <button class="password-toggle" type="button" data-toggle-password="loginPassword">Show</button>
+            </span>
+          </label>
+          <button class="primary-button full-width" type="submit">Login</button>
+        </form>
+        <p class="auth-switch">New here? <a href="register.html">Create an account</a></p>
+      </section>
+    </main>
+    <script src="auth.js"></script>
+  </body>
+</html>

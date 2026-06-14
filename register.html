@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register | Customer CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth-body">
+    <main class="auth-shell">
+      <section class="auth-hero compact simple-auth" aria-label="Product summary">
+        <div class="brand-lockup">
+          <div class="brand-mark">CRM</div>
+          <div>
+            <p class="eyebrow">Customer CRM</p>
+            <h1>Marketing Dashboard</h1>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Register</p>
+          <h2>Create your account.</h2>
+          <p class="auth-copy">Enter your brand details and continue to the dashboard.</p>
+        </div>
+      </section>
+
+      <section class="auth-card">
+        <p class="eyebrow">Get started</p>
+        <h2>Create account</h2>
+        <form id="registerForm" class="auth-form">
+          <label>
+            Brand name
+            <input type="text" id="brandName" value="Nova Retail" required />
+          </label>
+          <label>
+            Work email
+            <input type="email" id="registerEmail" value="growth@nova.demo" required />
+          </label>
+          <label>
+            Password
+            <span class="password-field">
+              <input type="password" id="registerPassword" value="retail123" minlength="6" required />
+              <button class="password-toggle" type="button" data-toggle-password="registerPassword">Show</button>
+            </span>
+          </label>
+          <button class="primary-button full-width" type="submit">Create account</button>
+        </form>
+        <p class="auth-switch">Already registered? <a href="index.html">Login</a></p>
+      </section>
+    </main>
+    <script src="auth.js"></script>
+  </body>
+</html>

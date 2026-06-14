@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard | Customer CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-lockup">
+            <div class="brand-mark">CRM</div>
+            <div>
+            <p class="eyebrow">Customer CRM</p>
+            <h1>Marketing Dashboard</h1>
+          </div>
+        </div>
+        <nav aria-label="Dashboard">
+          <button class="nav-link active" data-page="overview" type="button">Dashboard</button>
+          <button class="nav-link" data-page="ingestion" type="button">Ingest Data</button>
+          <button class="nav-link" data-page="audience" type="button">Customers</button>
+          <button class="nav-link" data-page="campaign" type="button">Campaigns</button>
+          <button class="nav-link" data-page="performance" type="button">Reports</button>
+          <button class="nav-link" data-page="architecture" type="button">Architecture</button>
+        </nav>
+        <div class="system-note">
+          <strong>Campaign delivery</strong>
+          <span>Send campaigns and track delivery, opens, clicks, failures, and orders.</span>
+        </div>
+      </aside>
+
+      <main class="dashboard-main">
+        <header class="dashboard-topbar">
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <h2 id="pageTitle">Dashboard</h2>
+          </div>
+          <div class="topbar-actions">
+            <button id="resetDemo" class="ghost-button" type="button">Reset demo</button>
+            <a class="logout-button" href="index.html" id="logoutLink">Logout</a>
+          </div>
+        </header>
+
+        <section class="page-view active" data-view="overview">
+          <div class="overview-grid">
+            <article class="metric-card">
+              <small>Total customers</small>
+              <strong id="customerCount">0</strong>
+              <span>Stored shopper records</span>
+            </article>
+            <article class="metric-card">
+              <small>Total orders</small>
+              <strong id="orderCount">0</strong>
+              <span>Historical purchases</span>
+            </article>
+            <article class="metric-card">
+              <small>Revenue</small>
+              <strong id="totalRevenue">Rs 0</strong>
+              <span>Lifetime value</span>
+            </article>
+            <article class="metric-card accent">
+              <small>Matched segment</small>
+              <strong id="segmentSize">0</strong>
+              <span>Ready to target</span>
+            </article>
+            <article class="metric-card premium">
+              <small>Active campaign</small>
+              <strong id="activeCampaignMetric">None</strong>
+              <span>Latest launch status</span>
+            </article>
+          </div>
+
+          <div class="split-grid">
+            <section class="panel command-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">AI helper</p>
+                  <h3>Create a campaign plan</h3>
+                </div>
+                <span class="status-pill">Local AI rules</span>
+              </div>
+              <textarea id="goalInput" rows="4">Win back high value shoppers who have not purchased in 60 days with a limited weekend offer.</textarea>
+              <div class="command-actions">
+                <button id="suggestPlan" class="primary-button" type="button">Suggest segment and message</button>
+                <button id="loadSample" class="ghost-button" type="button">Load sample data</button>
+              </div>
+              <div id="aiRecommendation" class="recommendation">
+                <span class="mini-label">AI recommendation</span>
+                <p>Ready to translate marketer intent into a segment, message and channel mix.</p>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Summary</p>
+                  <h3>Important customer signals</h3>
+                </div>
+              </div>
+              <div class="signal-list">
+                <div><strong>Best audience</strong><span>VIP winback shoppers with 60+ inactive days</span></div>
+                <div><strong>Recommended channel</strong><span>WhatsApp first, SMS retry for failed receipts</span></div>
+                <div><strong>Personalization tokens</strong><span>{{firstName}}, {{city}}, {{spend}}</span></div>
+                <div><strong>Reliability model</strong><span>Idempotent receipts and callback-friendly status tracking</span></div>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel wide-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Revenue</p>
+                <h3>Shopper value by cohort</h3>
+              </div>
+            </div>
+            <div class="mini-chart" aria-label="Revenue by shopper cohort">
+              <span style="height: 46%"></span>
+              <span style="height: 68%"></span>
+              <span style="height: 35%"></span>
+              <span style="height: 82%"></span>
+              <span style="height: 58%"></span>
+              <span style="height: 76%"></span>
+            </div>
+          </section>
+
+          <section class="visual-grid">
+            <article class="image-card">
+              <img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=900&q=80" alt="Retail customers with shopping bags" />
+              <div>
+                <p class="eyebrow">Customers</p>
+                <h3>Build audiences around real purchase behavior.</h3>
+              </div>
+            </article>
+            <article class="image-card">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="Analytics charts and campaign data" />
+              <div>
+                <p class="eyebrow">Reports</p>
+                <h3>Track delivery, engagement, and revenue signals.</h3>
+              </div>
+            </article>
+          </section>
+        </section>
+
+        <section class="page-view" data-view="ingestion">
+          <section class="panel wide-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Add Data</p>
+                <h3>Add customer and order details</h3>
+              </div>
+              <span class="status-pill">Single row form</span>
+            </div>
+            <div class="data-form">
+              <label>
+                Customer name
+                <input id="newName" placeholder="Priya Menon" />
+              </label>
+              <label>
+                City
+                <input id="newCity" placeholder="Jaipur" />
+              </label>
+              <label>
+                Total spend
+                <input id="newSpend" type="number" min="0" step="100" placeholder="10200" />
+              </label>
+              <label>
+                Days since last order
+                <input id="newLastOrderDays" type="number" min="0" step="1" placeholder="75" />
+              </label>
+              <label>
+                Preferred channel
+                <select id="newChannel">
+                  <option>WhatsApp</option>
+                  <option>Email</option>
+                  <option>SMS</option>
+                  <option>RCS</option>
+                </select>
+              </label>
+              <label>
+                Orders
+                <input id="newOrders" type="number" min="1" step="1" placeholder="6" />
+              </label>
+              <button id="ingestData" class="primary-button" type="button">Add customer row</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="page-view" data-view="audience">
+          <section class="panel wide-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Audience builder</p>
+                <h3>Segment shoppers by behavior and attributes</h3>
+              </div>
+              <span id="audienceCount" class="status-pill">0 matched</span>
+            </div>
+            <div class="segment-controls">
+              <label>
+                City
+                <select id="cityFilter">
+                  <option value="all">Any city</option>
+                </select>
+              </label>
+              <label>
+                Min spend
+                <input id="minSpend" type="number" min="0" step="500" value="3000" />
+              </label>
+              <label>
+                Inactive days
+                <input id="inactiveDays" type="number" min="0" step="5" value="45" />
+              </label>
+              <label>
+                Preferred channel
+                <select id="channelFilter">
+                  <option value="all">Any channel</option>
+                  <option>WhatsApp</option>
+                  <option>SMS</option>
+                  <option>Email</option>
+                  <option>RCS</option>
+                </select>
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Shopper</th>
+                    <th>City</th>
+                    <th>Spend</th>
+                    <th>Last order</th>
+                    <th>Channel</th>
+                    <th>AI tag</th>
+                  </tr>
+                </thead>
+                <tbody id="customerTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="page-view" data-view="campaign">
+          <div class="split-grid">
+            <section class="panel form-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Campaign composer</p>
+                  <h3>Personalized outbound message</h3>
+                </div>
+              </div>
+              <label>
+                Campaign name
+                <input id="campaignName" value="Weekend winback for VIP shoppers" />
+              </label>
+              <label>
+                Channel
+                <select id="campaignChannel">
+                  <option>WhatsApp</option>
+                  <option>Email</option>
+                  <option>SMS</option>
+                  <option>RCS</option>
+                </select>
+              </label>
+              <label>
+                Message template
+                <textarea id="messageTemplate" rows="7">Hi {{firstName}}, we saved a weekend-only reward for you. Use PULSE20 on your next order and rediscover your favorites.</textarea>
+              </label>
+              <button id="sendCampaign" class="primary-button full-width" type="button">Send to matched audience</button>
+            </section>
+
+            <section class="panel event-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Stub channel service</p>
+                  <h3>Async callback stream</h3>
+                </div>
+                <span id="serviceState" class="status-pill">Idle</span>
+              </div>
+              <div id="eventLog" class="event-log">
+                <p>No communications sent yet.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page-view" data-view="performance">
+          <section class="panel wide-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Performance insights</p>
+                <h3>Campaign and audience outcomes</h3>
+              </div>
+              <span id="campaignStatus" class="status-pill">No campaign</span>
+            </div>
+            <div class="insight-grid">
+              <div class="insight-card"><span id="sentCount">0</span><small>Sent</small></div>
+              <div class="insight-card"><span id="deliveredCount">0</span><small>Delivered</small></div>
+              <div class="insight-card"><span id="openedCount">0</span><small>Opened/read</small></div>
+              <div class="insight-card"><span id="clickedCount">0</span><small>Clicked</small></div>
+              <div class="insight-card"><span id="orderCountMetric">0</span><small>Attributed orders</small></div>
+              <div class="insight-card"><span id="failedCount">0</span><small>Failed</small></div>
+            </div>
+            <div class="funnel">
+              <div><span id="sentBar"></span><label>Sent</label></div>
+              <div><span id="deliveredBar"></span><label>Delivered</label></div>
+              <div><span id="openedBar"></span><label>Opened</label></div>
+              <div><span id="clickedBar"></span><label>Clicked</label></div>
+              <div><span id="orderBar"></span><label>Order</label></div>
+            </div>
+          </section>
+          <section class="panel wide-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Campaign log</p>
+                <h3>Recent launches</h3>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Campaign</th>
+                    <th>Channel</th>
+                    <th>Audience</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                  </tr>
+                </thead>
+                <tbody id="campaignHistory">
+                  <tr><td colspan="5">No campaigns launched yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="page-view" data-view="architecture">
+          <section class="panel wide-panel architecture-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Build notes</p>
+                <h3>Architecture and tradeoffs</h3>
+              </div>
+            </div>
+            <div class="architecture-flow" aria-label="Architecture flow">
+              <div>CRM UI</div>
+              <div>Send API</div>
+              <div>Channel stub</div>
+              <div>Receipt API</div>
+              <div>Insights</div>
+            </div>
+            <div class="notes-grid">
+              <article>
+                <h4>Scope</h4>
+                <p>Focused on marketing engagement: shopper data, segmentation, campaign dispatch, delivery receipts and analytics.</p>
+              </article>
+              <article>
+                <h4>AI-native point of view</h4>
+                <p>The AI helper converts broad goals into segment settings, channel choices and editable message copy.</p>
+              </article>
+              <article>
+                <h4>Scale assumption</h4>
+                <p>This demo keeps state in the browser. At production scale, data and receipts would move through queues, idempotent callbacks and durable storage.</p>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
